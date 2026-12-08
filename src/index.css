@@ -1,0 +1,165 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", "Cormorant Garamond", Georgia, serif;
+  --font-display: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+
+  --color-onyx-bg: #F6F7F8;
+  --color-onyx-surface: #FFFFFF;
+  --color-onyx-ink: #24272B;
+  --color-onyx-muted: #647A91;
+  --color-onyx-accent: #26394D;
+  --color-onyx-gold: #B59A76;
+  --color-onyx-border: #E6E8EA;
+  --color-onyx-sand: #F0F1F2;
+  --color-onyx-mist: #F6F7F8;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    background-color: #F6F7F8;
+    color: #24272B;
+  }
+
+  body {
+    min-width: 320px;
+    margin: 0;
+  }
+
+  h1, h2, .font-editorial {
+    font-family: "Playfair Display", "Cormorant Garamond", Georgia, serif;
+  }
+
+  button {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :focus-visible {
+    outline: 2px solid #B59A76;
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    color: #FFFFFF;
+    background: #26394D;
+  }
+}
+
+.onyx-app-canvas {
+  background-color: #F6F7F8;
+}
+
+.onyx-journey-surface {
+  background-color: #F0F1F2;
+}
+
+.onyx-footer {
+  background-color: #26394D;
+}
+
+.onyx-hero-image {
+  transform: scale(1.015);
+  animation: onyx-hero-drift 28s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes onyx-hero-drift {
+  from {
+    transform: scale(1.015) translate3d(0, 0, 0);
+  }
+  to {
+    transform: scale(1.065) translate3d(0, -0.5%, 0);
+  }
+}
+
+@keyframes onyx-section-arrive {
+  from {
+    opacity: 0.72;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes onyx-modal-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes onyx-modal-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .onyx-home > section:not(:first-child) {
+      animation: onyx-section-arrive linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 36%;
+    }
+  }
+}
+
+.onyx-modal-overlay {
+  animation: onyx-modal-fade-in 180ms ease-out both;
+}
+
+.onyx-modal-panel {
+  animation: onyx-modal-panel-in 220ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #F6F7F8;
+}
+::-webkit-scrollbar-thumb {
+  background: #D6D1C7;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #B59A76;
+}
+
+.onyx-glass {
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.onyx-glass-dark {
+  background: rgba(34, 35, 33, 0.46);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
