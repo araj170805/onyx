@@ -80,11 +80,11 @@ export const DestinationsPage: React.FC = () => {
             Destination Discovery
           </p>
           <h1 className="font-serif text-4xl sm:text-5xl text-[#24272B]">
-            Discover Kendrapara
+            Explore India’s Soulful Corners
           </h1>
           <p className="text-sm sm:text-base text-[#647A91] mt-3 max-w-2xl">
-            Explore seven curated destinations across Odisha’s Kendrapara district, from mangrove
-            forests and turtle beaches to royal heritage and riverside communities.
+            Anchored by our flagship region of <strong>Rajgir, Bihar</strong> alongside curated
+            spiritual, heritage, coastal, and mountain sanctuaries.
           </p>
         </div>
 
@@ -426,7 +426,6 @@ export const DestinationDetailPage: React.FC = () => {
   const destAttractions = attractions.filter((a) => a.destinationId === dest.id);
   const destActivities = activities.filter((a) => a.destinationId === dest.id);
   const isSaved = profile.savedDestinationIds.includes(dest.id);
-  const [activeArticle, setActiveArticle] = useState<'Bio' | 'History' | 'Guide'>('Bio');
 
   return (
     <div className="pb-24">
@@ -489,40 +488,6 @@ export const DestinationDetailPage: React.FC = () => {
       {/* Editorial Intro & Practical Info */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 grid grid-cols-1 lg:grid-cols-12 gap-10">
         <div className="lg:col-span-8 space-y-10">
-          <div className="flex flex-wrap items-center gap-2 border-b border-[#E6E8EA] pb-4">
-            {(['Bio', 'History', 'Guide'] as const).map((article) => (
-              <button
-                key={article}
-                onClick={() => setActiveArticle(article)}
-                className={`px-4 py-2 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
-                  activeArticle === article
-                    ? 'bg-[#26394D] text-white'
-                    : 'border border-[#E6E8EA] bg-white text-[#647A91]'
-                }`}
-              >
-                {article}
-              </button>
-            ))}
-          </div>
-          {activeArticle === 'History' && (
-            <div className="rounded-2xl border border-[#E6E8EA] bg-white p-6">
-              <p className="text-[11px] uppercase tracking-[0.2em] text-[#B59A76] font-semibold mb-2">Destination History</p>
-              <p className="font-serif text-2xl text-[#24272B] leading-relaxed">
-                {dest.name} carries local history through landscape, community memory and traditions. ONYX presents these stories as curated editorial content and local historians verify important details before publication.
-              </p>
-            </div>
-          )}
-          {activeArticle === 'Guide' && (
-            <div className="rounded-2xl border border-[#E6E8EA] bg-white p-6">
-              <p className="text-[11px] uppercase tracking-[0.2em] text-[#B59A76] font-semibold mb-2">Destination Guide</p>
-              <div className="grid sm:grid-cols-2 gap-4 text-sm text-[#647A91]">
-                <p><strong className="text-[#24272B]">Best time:</strong> {dest.bestTime}</p>
-                <p><strong className="text-[#24272B]">Arrival:</strong> {dest.nearestHub}</p>
-                <p><strong className="text-[#24272B]">Local food:</strong> Ask an ONYX host for regional dishes and hygiene guidance.</p>
-                <p><strong className="text-[#24272B]">Safety:</strong> Follow local access rules and destination-specific advice.</p>
-              </div>
-            </div>
-          )}
           <div>
             <p className="text-[11px] uppercase tracking-[0.2em] text-[#B59A76] font-semibold mb-2">
               Editorial Introduction

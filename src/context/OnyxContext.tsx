@@ -248,8 +248,8 @@ export const OnyxProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [activePortal, setActivePortal] = useState<AppPortal>('traveller');
   const [travellerPage, setTravellerPage] = useState<TravellerPage>('home');
   const [aiAssistantRequest, setAiAssistantRequest] = useState<{ id: number; prompt: string } | null>(null);
-  const [selectedDestinationId, setSelectedDestinationId] = useState<string>('bhitarkanika');
-  const [selectedStayId, setSelectedStayId] = useState<string>('stay-bhitarkanika-cottage');
+  const [selectedDestinationId, setSelectedDestinationId] = useState<string>('rajgir');
+  const [selectedStayId, setSelectedStayId] = useState<string>('stay-rajgir-sanctuary');
   const [selectedGuideId, setSelectedGuideId] = useState<string>('guide-arvind');
   const [selectedRestaurantId, setSelectedRestaurantId] = useState<string>('rest-magadha-table');
   const [selectedTripId, setSelectedTripId] = useState<string>('ONYX-TRIP-2026-841');
@@ -261,7 +261,7 @@ export const OnyxProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [toast, setToast] = useState<ToastMessage | null>(null);
 
   const [searchFilters, setSearchFilters] = useState<SearchFilters>({
-    destinationQuery: 'Bhitarkanika, Odisha',
+    destinationQuery: 'Rajgir, Bihar',
     checkIn: '2026-12-18',
     checkOut: '2026-12-20',
     travellers: state.travellerParty.adults + state.travellerParty.children,

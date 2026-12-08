@@ -66,10 +66,12 @@ export const StaysPage: React.FC = () => {
 
   const categories: (StayCategory | 'All')[] = [
     'All',
-    'Cottage',
+    'Hotel',
+    'Resort',
+    'Homestay',
     'Villa',
-    '1 BHK',
-    '2 BHK Duplex',
+    'Hostel',
+    'Guest House',
   ];
 
   const amenityOptions = ['Wi-Fi', 'Breakfast Included', 'Spa', 'Pool', 'AC', 'Parking'];
@@ -203,13 +205,13 @@ export const StaysPage: React.FC = () => {
       <div className="flex flex-wrap items-end justify-between gap-4 mb-6">
         <div>
           <p className="text-[11px] uppercase tracking-[0.22em] text-[#B59A76] font-semibold mb-2">
-            CHANTVISTAR · Hospitality Inside Every Destination
+            Accommodation Discovery
           </p>
           <h1 className="font-serif text-4xl sm:text-5xl text-[#24272B]">
-            Stay, Work & Celebrate
+            Curated Stays & Sanctuaries
           </h1>
           <p className="text-sm text-[#647A91] mt-2">
-            Illustrative properties suited for{' '}
+            Showing stays suited for{' '}
             <strong className="text-[#24272B]">{TRIP_TYPE_META[tripType].label}</strong> (
             {totalTravellers} {totalTravellers === 1 ? 'guest' : 'guests'}).
           </p>
