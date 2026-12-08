@@ -48,7 +48,7 @@ export const HomePage: React.FC = () => {
 
   const totalTravellers = travellerParty.adults + travellerParty.children;
   const featuredDestinations = destinations.filter((d) => d.featured).slice(0, 3);
-  const aiDestinationName = featuredDestinations[0]?.name || 'Rajgir';
+  const aiDestinationName = featuredDestinations[0]?.name || 'Bhitarkanika';
 
   // Context-aware home stay preview
   const contextStays = stays.filter(
@@ -83,46 +83,32 @@ export const HomePage: React.FC = () => {
     fallback: string;
   }[] = [
     {
-      label: 'Hotels',
-      type: 'Hotel',
-      icon: Building2,
+      label: 'Cottages',
+      type: 'Cottage',
+      icon: Home,
       photo: IMG.stayHotel,
-      fallback: IMG.stayHotel,
-    },
-    {
-      label: 'Resorts',
-      type: 'Resort',
-      icon: Landmark,
-      photo: IMG.destGoa,
-      fallback: IMG.stayResort,
-    },
-    {
-      label: 'Hostels',
-      type: 'Hostel',
-      icon: BedDouble,
-      photo: IMG.expHeritage,
       fallback: IMG.stayHotel,
     },
     {
       label: 'Villas',
       type: 'Villa',
-      icon: Home,
-      photo: IMG.destJaipur,
+      icon: Building2,
+      photo: IMG.destGoa,
       fallback: IMG.stayResort,
     },
     {
-      label: 'Homestays',
-      type: 'Homestay',
-      icon: Home,
-      photo: IMG.destVaranasi,
+      label: '1 BHK',
+      type: '1 BHK',
+      icon: BedDouble,
+      photo: IMG.expHeritage,
       fallback: IMG.stayHotel,
     },
     {
-      label: 'Guest Houses',
-      type: 'Guest House',
-      icon: Building2,
-      photo: IMG.destManali,
-      fallback: IMG.stayHotel,
+      label: '2 BHK Duplex',
+      type: '2 BHK Duplex',
+      icon: Home,
+      photo: IMG.destJaipur,
+      fallback: IMG.stayResort,
     },
   ];
 
@@ -144,17 +130,17 @@ export const HomePage: React.FC = () => {
         <div className="relative z-10 max-w-7xl mx-auto w-full pt-6 md:pt-12">
           <div className="max-w-[680px]">
             <p className="mb-5 text-[10px] sm:text-xs uppercase tracking-[0.22em] text-white/80 font-semibold">
-              Thoughtful travel, brought together
+              ONYX discovers · CHANTVISTAR hosts
             </p>
 
             <h1 className="font-serif text-5xl sm:text-6xl md:text-7xl lg:text-[76px] text-white leading-[0.99] tracking-[-0.035em] font-normal">
-              Explore more.
+              Discover places
               <br />
-              <span className="italic font-normal text-[#E5D5BC]">Travel well.</span>
+              <span className="italic font-normal text-[#E5D5BC]">beyond the ordinary.</span>
             </h1>
 
             <p className="mt-6 text-sm sm:text-base text-white/85 max-w-lg leading-relaxed">
-              Find a place to stay, meet the people who know it best, and bring every part of your journey into one plan.
+              Explore hidden destinations, discover their stories and experience local hospitality with ONYX.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3.5">
@@ -164,6 +150,12 @@ export const HomePage: React.FC = () => {
               >
                 <span>Discover destinations</span>
                 <ArrowRight className="w-4 h-4" />
+              </button>
+              <button
+                onClick={() => navigateTraveller('stays', { stayCategory: 'All' })}
+                className="px-6 py-3.5 rounded-full border border-white/45 bg-white/10 text-white text-sm font-semibold hover:bg-white/20 transition-all inline-flex items-center gap-2 backdrop-blur-md cursor-pointer"
+              >
+                Discover CHANTVISTAR
               </button>
             </div>
           </div>
@@ -219,7 +211,7 @@ export const HomePage: React.FC = () => {
                         <span className="font-medium text-[#24272B]">
                           {d.name}, {d.state}
                         </span>
-                        {d.id === 'rajgir' && (
+                        {d.id === 'bhitarkanika' && (
                           <span className="text-[10px] px-2 py-0.5 rounded-full bg-[#B59A76]/20 text-[#7A623F]">
                             Primary
                           </span>

@@ -71,7 +71,16 @@ export interface TravellerParty {
   childAges: number[];
 }
 
-export type StayCategory = 'Hotel' | 'Resort' | 'Hostel' | 'Homestay' | 'Villa' | 'Guest House';
+export type StayCategory =
+  | 'Cottage'
+  | 'Villa'
+  | '1 BHK'
+  | '2 BHK Duplex'
+  | 'Hotel'
+  | 'Resort'
+  | 'Hostel'
+  | 'Homestay'
+  | 'Guest House';
 
 export interface RoomOption {
   id: string;

@@ -41,11 +41,10 @@ export const TravellerHeader: React.FC = () => {
 
   const navLinks: { label: string; page: TravellerPage }[] = [
     { label: 'Destinations', page: 'destinations' },
-    { label: 'Stays', page: 'stays' },
+    { label: 'CHANTVISTAR', page: 'stays' },
     { label: 'Experiences', page: 'experiences' },
-    { label: 'Dining', page: 'food' },
-    { label: 'Transport', page: 'transport' },
-    { label: 'Guides', page: 'guides' },
+    { label: 'Local Partners', page: 'guides' },
+    { label: 'How ONYX Works', page: 'how-it-works' },
   ];
 
   const unreadTraveller = notifications.filter((n) => n.targetRole === 'traveller' && !n.read).length;

@@ -226,7 +226,7 @@ export const GuidedDemoModal: React.FC = () => {
           label: '1. Rajgir Detail',
           onClick: () => {
             setDemoDrawerOpen(false);
-            navigateTraveller('destination-detail', { destinationId: 'rajgir' });
+            navigateTraveller('destination-detail', { destinationId: 'bhitarkanika' });
           },
         },
         {
